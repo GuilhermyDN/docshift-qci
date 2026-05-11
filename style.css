@@ -1,0 +1,261 @@
+/* --- CONFIGURAÇÕES GERAIS E VARIÁVEIS --- */
+:root {
+    --primary-blue: #0d6efd;
+    --secondary-blue: #0a58ca;
+    --light-gray: #f8f9fa;
+    --border-color: #dee2e6;
+    --text-color: #212529;
+    --text-muted: #6c757d;
+    --font-family: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: #fff;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* --- CABEÇALHO --- */
+.site-header {
+    padding: 20px 0;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.site-branding {
+    font-size: 1em;
+    font-weight: bold;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.main-navigation ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.main-navigation a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 700;
+    font-size: 0.9em;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+}
+
+.main-navigation a:hover {
+    color: var(--primary-blue);
+}
+
+/* --- CONTEÚDO PRINCIPAL --- */
+.site-content {
+    padding: 40px 0;
+}
+
+/* --- SEÇÃO HERO (TÍTULO) --- */
+.hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-size: 4.5em;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.hero .subtitle {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+/* --- CARD DE PERFIL --- */
+#sobre.profile-card {
+    display: flex;
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.profile-image {
+    flex: 0 0 40%; /* A imagem ocupa 40% da largura */
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.profile-info {
+    flex: 1;
+    padding: 40px;
+}
+
+.profile-info h2 {
+    font-size: 2em;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.profile-info p {
+    margin-bottom: 25px;
+    color: var(--text-muted);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    text-align: center;
+    transition: all 0.3s ease;
+    margin-right: 10px;
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-blue);
+}
+
+.btn-secondary {
+    background-color: var(--light-gray);
+    color: var(--primary-blue);
+    border: 1px solid var(--primary-blue);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-blue);
+    color: #fff;
+}
+
+
+/* --- SEÇÃO DE ESTATÍSTICAS --- */
+.stats-section, .media-section, .contact-section {
+    padding-top: 60px;
+}
+
+.stats-section h2, .media-section h2, .contact-section h2 {
+    text-align: center;
+    font-size: 1.8em;
+    margin-bottom: 30px;
+}
+
+.table-wrapper {
+    overflow-x: auto; /* Para rolagem em telas pequenas */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+thead th {
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- VÍDEOS E GALERIA --- */
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* --- CONTATO E RODAPÉ --- */
+.contact-section {
+    text-align: center;
+}
+.contact-details {
+    font-size: 1.2em;
+    margin-top: 10px;
+}
+.contact-details strong {
+    color: var(--text-color);
+}
+
+.site-footer {
+    text-align: center;
+    padding: 40px 0;
+    margin-top: 40px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 3em;
+    }
+    #sobre.profile-card {
+        flex-direction: column;
+    }
+    .profile-info {
+        padding: 30px;
+    }
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
